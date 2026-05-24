@@ -1,5 +1,4 @@
-
-// CeasaForms.cpp : Defines the class behaviors for the application.
+﻿// CeasaForms.cpp : Defines the class behaviors for the application.
 //
 
 #include "pch.h"
@@ -16,31 +15,28 @@
 #define new DEBUG_NEW
 #endif
 
-
 // CCeasaFormsApp
 
 BEGIN_MESSAGE_MAP(CCeasaFormsApp, CWinApp)
-	ON_COMMAND(ID_APP_ABOUT, &CCeasaFormsApp::OnAppAbout)
-	// Standard file based document commands
-	ON_COMMAND(ID_FILE_NEW, &CWinApp::OnFileNew)
-	ON_COMMAND(ID_FILE_OPEN, &CWinApp::OnFileOpen)
-	// Standard print setup command
-	ON_COMMAND(ID_FILE_PRINT_SETUP, &CWinApp::OnFilePrintSetup)
+ON_COMMAND(ID_APP_ABOUT, &CCeasaFormsApp::OnAppAbout)
+// Standard file based document commands
+ON_COMMAND(ID_FILE_NEW, &CWinApp::OnFileNew)
+ON_COMMAND(ID_FILE_OPEN, &CWinApp::OnFileOpen)
+// Standard print setup command
+ON_COMMAND(ID_FILE_PRINT_SETUP, &CWinApp::OnFilePrintSetup)
 END_MESSAGE_MAP()
-
 
 // CCeasaFormsApp construction
 
-CCeasaFormsApp::CCeasaFormsApp() noexcept
-{
-
+CCeasaFormsApp::CCeasaFormsApp() noexcept {
 	// support Restart Manager
 	m_dwRestartManagerSupportFlags = AFX_RESTART_MANAGER_SUPPORT_ALL_ASPECTS;
 #ifdef _MANAGED
 	// If the application is built using Common Language Runtime support (/clr):
 	//     1) This additional setting is needed for Restart Manager support to work properly.
 	//     2) In your project, you must add a reference to System.Windows.Forms in order to build.
-	System::Windows::Forms::Application::SetUnhandledExceptionMode(System::Windows::Forms::UnhandledExceptionMode::ThrowException);
+	System::Windows::Forms::Application::SetUnhandledExceptionMode(
+		System::Windows::Forms::UnhandledExceptionMode::ThrowException);
 #endif
 
 	// TODO: replace application ID string below with unique ID string; recommended
@@ -55,11 +51,9 @@ CCeasaFormsApp::CCeasaFormsApp() noexcept
 
 CCeasaFormsApp theApp;
 
-
 // CCeasaFormsApp initialization
 
-BOOL CCeasaFormsApp::InitInstance()
-{
+BOOL CCeasaFormsApp::InitInstance() {
 	// InitCommonControlsEx() is required on Windows XP if an application
 	// manifest specifies use of ComCtl32.dll version 6 or later to enable
 	// visual styles.  Otherwise, any window creation will fail.
@@ -72,10 +66,8 @@ BOOL CCeasaFormsApp::InitInstance()
 
 	CWinApp::InitInstance();
 
-
 	// Initialize OLE libraries
-	if (!AfxOleInit())
-	{
+	if (!AfxOleInit()) {
 		AfxMessageBox(IDP_OLE_INIT_FAILED);
 		return FALSE;
 	}
@@ -95,32 +87,24 @@ BOOL CCeasaFormsApp::InitInstance()
 	// TODO: You should modify this string to be something appropriate
 	// such as the name of your company or organization
 	SetRegistryKey(_T("Local AppWizard-Generated Applications"));
-	LoadStdProfileSettings(4);  // Load standard INI file options (including MRU)
-
+	LoadStdProfileSettings(4); // Load standard INI file options (including MRU)
 
 	// Register the application's document templates.  Document templates
 	//  serve as the connection between documents, frame windows and views
-	CSingleDocTemplate* pDocTemplate;
-	pDocTemplate = new CSingleDocTemplate(
-		IDR_MAINFRAME,
-		RUNTIME_CLASS(CCeasaFormsDoc),
-		RUNTIME_CLASS(CMainFrame),       // main SDI frame window
-		RUNTIME_CLASS(CCeasaFormsView));
-	if (!pDocTemplate)
-		return FALSE;
+	CSingleDocTemplate *pDocTemplate;
+	pDocTemplate = new CSingleDocTemplate(IDR_MAINFRAME, RUNTIME_CLASS(CCeasaFormsDoc),
+										  RUNTIME_CLASS(CMainFrame), // main SDI frame window
+										  RUNTIME_CLASS(CCeasaFormsView));
+	if (!pDocTemplate) return FALSE;
 	AddDocTemplate(pDocTemplate);
-
 
 	// Parse command line for standard shell commands, DDE, file open
 	CCommandLineInfo cmdInfo;
 	ParseCommandLine(cmdInfo);
 
-
-
 	// Dispatch commands specified on the command line.  Will return FALSE if
 	// app was launched with /RegServer, /Register, /Unregserver or /Unregister.
-	if (!ProcessShellCommand(cmdInfo))
-		return FALSE;
+	if (!ProcessShellCommand(cmdInfo)) return FALSE;
 
 	// The one and only window has been initialized, so show and update it
 	m_pMainWnd->ShowWindow(SW_SHOW);
@@ -128,9 +112,8 @@ BOOL CCeasaFormsApp::InitInstance()
 	return TRUE;
 }
 
-int CCeasaFormsApp::ExitInstance()
-{
-	//TODO: handle additional resources you may have added
+int CCeasaFormsApp::ExitInstance() {
+	// TODO: handle additional resources you may have added
 	AfxOleTerm(FALSE);
 
 	return CWinApp::ExitInstance();
@@ -138,12 +121,10 @@ int CCeasaFormsApp::ExitInstance()
 
 // CCeasaFormsApp message handlers
 
-
 // CAboutDlg dialog used for App About
 
-class CAboutDlg : public CDialogEx
-{
-public:
+class CAboutDlg : public CDialogEx {
+   public:
 	CAboutDlg() noexcept;
 
 // Dialog Data
@@ -151,34 +132,25 @@ public:
 	enum { IDD = IDD_ABOUTBOX };
 #endif
 
-protected:
-	virtual void DoDataExchange(CDataExchange* pDX);    // DDX/DDV support
+   protected:
+	virtual void DoDataExchange(CDataExchange *pDX); // DDX/DDV support
 
-// Implementation
-protected:
+	// Implementation
+   protected:
 	DECLARE_MESSAGE_MAP()
 };
 
-CAboutDlg::CAboutDlg() noexcept : CDialogEx(IDD_ABOUTBOX)
-{
-}
+CAboutDlg::CAboutDlg() noexcept : CDialogEx(IDD_ABOUTBOX) {}
 
-void CAboutDlg::DoDataExchange(CDataExchange* pDX)
-{
-	CDialogEx::DoDataExchange(pDX);
-}
+void CAboutDlg::DoDataExchange(CDataExchange *pDX) { CDialogEx::DoDataExchange(pDX); }
 
 BEGIN_MESSAGE_MAP(CAboutDlg, CDialogEx)
 END_MESSAGE_MAP()
 
 // App command to run the dialog
-void CCeasaFormsApp::OnAppAbout()
-{
+void CCeasaFormsApp::OnAppAbout() {
 	CAboutDlg aboutDlg;
 	aboutDlg.DoModal();
 }
 
 // CCeasaFormsApp message handlers
-
-
-
