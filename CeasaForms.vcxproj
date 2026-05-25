@@ -195,6 +195,7 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CalculaSomasView.h" />
     <ClInclude Include="CeasaForms.h" />
     <ClInclude Include="CeasaFormsDoc.h" />
     <ClInclude Include="CeasaFormsView.h" />
@@ -205,6 +206,7 @@
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CalculaSomasView.cpp" />
     <ClCompile Include="CeasaForms.cpp" />
     <ClCompile Include="CeasaFormsDoc.cpp" />
     <ClCompile Include="CeasaFormsView.cpp" />
