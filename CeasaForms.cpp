@@ -11,6 +11,9 @@
 #include "CeasaFormsDoc.h"
 #include "CeasaFormsView.h"
 
+#include "CalculaSomasDoc.h"
+#include "CalculaSomasView.h"
+
 #ifdef _DEBUG
 #define new DEBUG_NEW
 #endif
@@ -23,6 +26,19 @@ ON_COMMAND(ID_APP_ABOUT, &CCeasaFormsApp::OnAppAbout)
 ON_COMMAND(ID_FILE_NEW, &CWinApp::OnFileNew)
 ON_COMMAND(ID_FILE_OPEN, &CWinApp::OnFileOpen)
 END_MESSAGE_MAP()
+
+// MyDocManager.h
+#pragma once
+#include <afxwin.h>
+
+class CMyDocManager : public CDocManager
+{
+public:
+    void RemoveAllTemplates()
+    {
+        m_templateList.RemoveAll();  // m_templateList lives here in CDocManager
+    }
+};
 
 // CCeasaFormsApp construction
 
@@ -89,12 +105,21 @@ BOOL CCeasaFormsApp::InitInstance() {
 
 	// Register the application's document templates.  Document templates
 	//  serve as the connection between documents, frame windows and views
-	CSingleDocTemplate *pDocTemplate;
-	pDocTemplate = new CSingleDocTemplate(IDR_MAINFRAME, RUNTIME_CLASS(CCeasaFormsDoc),
+	pDocTemplate =
+		static_cast<CMyDocTemplate *>(
+		new CSingleDocTemplate(IDR_MAINFRAME, RUNTIME_CLASS(CCeasaFormsDoc),
 										  RUNTIME_CLASS(CMainFrame), // main SDI frame window
-										  RUNTIME_CLASS(CCeasaFormsView));
+										  RUNTIME_CLASS(CCeasaFormsView)));
+
+	pDocCalculaSomas = static_cast<CMyDocTemplate *>(new CSingleDocTemplate(IDR_MAINFRAME, RUNTIME_CLASS(CCalculaSomasDoc),
+										  RUNTIME_CLASS(CMainFrame), // main SDI frame window
+										  RUNTIME_CLASS(CCalculaSomasView)));
+
 	if (!pDocTemplate) return FALSE;
 	AddDocTemplate(pDocTemplate);
+
+	//	if (!pDocCalculaSomas) return FALSE;
+	//AddDocTemplate(pDocCalculaSomas);
 
 	// Parse command line for standard shell commands, DDE, file open
 	CCommandLineInfo cmdInfo;
@@ -132,6 +157,47 @@ int CCeasaFormsApp::ExitInstance() {
 	return CWinApp::ExitInstance();
 }
 
+void CCeasaFormsApp::SwitchToTemplate(CMyDocTemplate* pNewTemplate)
+{
+    if (pNewTemplate == m_pActiveTemplate) return;
+
+    CFrameWnd* pFrame = (CFrameWnd*)m_pMainWnd;
+    CDocument* pDoc   = pFrame->GetActiveDocument();
+
+    // Clear doc without closing window
+    if (pDoc)
+    {
+        pDoc->DeleteContents();
+        pDoc->SetModifiedFlag(FALSE);
+    }
+
+    // Swap template list
+    ((CMyDocManager*)m_pDocManager)->RemoveAllTemplates();
+    AddDocTemplate(pNewTemplate);
+    m_pActiveTemplate = pNewTemplate;
+
+    // Swap the view inside the existing frame
+    CCreateContext ctx  = {};
+    ctx.m_pNewViewClass   = pNewTemplate->GetViewClass();
+    ctx.m_pCurrentDoc     = pDoc;
+    ctx.m_pNewDocTemplate = pNewTemplate;
+
+    CView* pOldView = pFrame->GetActiveView();
+
+	auto coco=	pNewTemplate->GetViewClass();
+
+	auto xixi =coco->CreateObject();
+    // Create new view
+    CView* pNewView = (CView*)pNewTemplate->GetViewClass()->CreateObject();
+
+    pNewView->Create(nullptr, nullptr, WS_CHILD | WS_VISIBLE,
+                     CRect(0,0,0,0), pFrame, AFX_IDW_PANE_FIRST, &ctx);
+
+    // Swap active view and clean up old one
+    pFrame->SetActiveView(pNewView);
+    pFrame->RecalcLayout();
+    pOldView->DestroyWindow();
+}
 // CCeasaFormsApp message handlers
 
 // CAboutDlg dialog used for App About

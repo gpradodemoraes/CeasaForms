@@ -195,17 +195,20 @@
     </ResourceCompile>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClInclude Include="CalculaSomasDoc.h" />
     <ClInclude Include="CalculaSomasView.h" />
     <ClInclude Include="CeasaForms.h" />
     <ClInclude Include="CeasaFormsDoc.h" />
     <ClInclude Include="CeasaFormsView.h" />
     <ClInclude Include="framework.h" />
     <ClInclude Include="MainFrm.h" />
+    <ClInclude Include="MyDocTemplate.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="Resource.h" />
     <ClInclude Include="targetver.h" />
   </ItemGroup>
   <ItemGroup>
+    <ClCompile Include="CalculaSomasDoc.cpp" />
     <ClCompile Include="CalculaSomasView.cpp" />
     <ClCompile Include="CeasaForms.cpp" />
     <ClCompile Include="CeasaFormsDoc.cpp" />

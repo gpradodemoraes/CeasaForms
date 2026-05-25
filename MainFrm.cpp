@@ -35,7 +35,13 @@ CMainFrame::CMainFrame() noexcept {
 	// TODO: add member initialization code here
 }
 
-void CMainFrame::OnCalcularSomas() { MessageBoxW(_T("Entre aqui com os números!"), _T("Calcular Somas áéíóú"), MB_OK); }
+void CMainFrame::OnCalcularSomas() {
+//	MessageBoxW(_T("Entre aqui com os números!"), _T("Calcular Somas áéíóú"), MB_OK);
+
+	//static_cast<CCeasaFormsApp *>(AfxGetApp())->showCalculaSomas();
+	static_cast<CCeasaFormsApp *>(AfxGetApp())->SwitchToTemplate(static_cast<CCeasaFormsApp *>(AfxGetApp())->pDocCalculaSomas);
+	
+}
 
 void CMainFrame::OnShowHelp() {
 	MessageBoxW(_T("Mostrar HELP! óú"), _T("HELP áéí"), MB_OK);

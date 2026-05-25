@@ -5,7 +5,7 @@
 #ifndef __AFXWIN_H__
 #error "include 'pch.h' before including this file for PCH"
 #endif
-
+#include "MyDocTemplate.h"
 #include "resource.h" // main symbols
 
 // CCeasaFormsApp:
@@ -20,9 +20,16 @@ class CCeasaFormsApp : public CWinApp {
    public:
 	virtual BOOL InitInstance();
 	virtual int ExitInstance();
+	BOOL showCalculaSomas();
+	void CCeasaFormsApp::SwitchToTemplate(CMyDocTemplate* pNewTemplate);
 
 	// Implementation
 	afx_msg void OnAppAbout();
+
+	public:
+		CMyDocTemplate *pDocTemplate=nullptr;
+		CMyDocTemplate *pDocCalculaSomas=nullptr;
+		CMyDocTemplate* m_pActiveTemplate = nullptr;
 	DECLARE_MESSAGE_MAP()
 };
 
