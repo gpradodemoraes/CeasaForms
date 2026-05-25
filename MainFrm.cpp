@@ -17,6 +17,9 @@ IMPLEMENT_DYNCREATE(CMainFrame, CFrameWnd)
 
 BEGIN_MESSAGE_MAP(CMainFrame, CFrameWnd)
 ON_WM_CREATE()
+ON_WM_SETFOCUS()
+ON_COMMAND(ID_CALCULAR_SOMAS, &CMainFrame::OnCalcularSomas)
+ON_COMMAND(ID_SHOW_HELP, &CMainFrame::OnShowHelp)
 END_MESSAGE_MAP()
 
 static UINT indicators[] = {
@@ -30,6 +33,14 @@ static UINT indicators[] = {
 
 CMainFrame::CMainFrame() noexcept {
 	// TODO: add member initialization code here
+}
+
+void CMainFrame::OnCalcularSomas() { MessageBoxW(_T("Entre aqui com os números!"), _T("Calcular Somas áéíóú"), MB_OK); }
+
+void CMainFrame::OnShowHelp() {
+	MessageBoxW(_T("Mostrar HELP! óú"), _T("HELP áéí"), MB_OK);
+
+	// m_wndView.drawHelp();
 }
 
 CMainFrame::~CMainFrame() {}
@@ -51,6 +62,11 @@ BOOL CMainFrame::PreCreateWindow(CREATESTRUCT &cs) {
 	// TODO: Modify the Window class or styles here by modifying
 	//  the CREATESTRUCT cs
 
+	cs.style =
+		WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | FWS_ADDTOTITLE | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX;
+
+	cs.dwExStyle &= ~WS_EX_CLIENTEDGE;
+	cs.lpszClass = AfxRegisterWndClass(0);
 	return TRUE;
 }
 

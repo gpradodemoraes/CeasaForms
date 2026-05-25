@@ -18,6 +18,9 @@ class CMainFrame : public CFrameWnd {
 
 	// Implementation
    public:
+	HACCEL m_hAccel;
+	afx_msg void OnCalcularSomas();
+	afx_msg void OnShowHelp();
 	virtual ~CMainFrame();
 #ifdef _DEBUG
 	virtual void AssertValid() const;

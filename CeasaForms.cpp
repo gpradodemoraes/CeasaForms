@@ -106,6 +106,21 @@ BOOL CCeasaFormsApp::InitInstance() {
 	// app was launched with /RegServer, /Register, /Unregserver or /Unregister.
 	if (!ProcessShellCommand(cmdInfo)) return FALSE;
 
+	int screenW = GetSystemMetrics(SM_CXSCREEN);
+	int screenH = GetSystemMetrics(SM_CYSCREEN);
+
+	int windowWidth = static_cast<int>(screenW / 1.5);
+	int windowHeight = static_cast<int>(screenH / 1.5);
+
+	int x = (screenW - windowWidth) / 2;
+	int y = (screenH - windowHeight) / 2;
+
+	m_pMainWnd->SetWindowPos(nullptr, x, y, windowWidth, windowHeight, SWP_NOZORDER);
+
+	HICON hIcon = AfxGetApp()->LoadIcon(IDR_MAINFRAME);
+	// m_pMainWnd->m_hAccel = ::LoadAccelerators(AfxGetInstanceHandle(), MAKEINTRESOURCE(IDR_MAINFRAME));
+
+	m_pMainWnd->SetIcon(hIcon, TRUE);
 	// The one and only window has been initialized, so show and update it
 	m_pMainWnd->ShowWindow(SW_SHOW);
 	m_pMainWnd->UpdateWindow();
