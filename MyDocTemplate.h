@@ -1,4 +1,4 @@
-// MyDocTemplate.h
+﻿// MyDocTemplate.h
 #pragma once
 #include <afxwin.h>
 
@@ -10,12 +10,8 @@ public:
                    CRuntimeClass* pFrameClass,
                    CRuntimeClass* pViewClass)
         : CSingleDocTemplate(nIDResource, pDocClass, pFrameClass, pViewClass)
-    {
-        m_pViewClass = pViewClass; // cache it
-    }
+    {}
 
+    // m_pViewClass is protected in CDocTemplate, accessible here directly
     CRuntimeClass* GetViewClass() const { return m_pViewClass; }
-
-private:
-    CRuntimeClass* m_pViewClass = nullptr;
 };

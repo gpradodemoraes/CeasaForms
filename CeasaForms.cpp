@@ -156,48 +156,63 @@ int CCeasaFormsApp::ExitInstance() {
 
 	return CWinApp::ExitInstance();
 }
-
 void CCeasaFormsApp::SwitchToTemplate(CMyDocTemplate* pNewTemplate)
 {
     if (pNewTemplate == m_pActiveTemplate) return;
 
+    // --- Validate frame ---
     CFrameWnd* pFrame = (CFrameWnd*)m_pMainWnd;
-    CDocument* pDoc   = pFrame->GetActiveDocument();
+    ASSERT(pFrame);
+    ASSERT(IsWindow(pFrame->m_hWnd));
 
-    // Clear doc without closing window
-    if (pDoc)
-    {
-        pDoc->DeleteContents();
-        pDoc->SetModifiedFlag(FALSE);
-    }
+    // --- Validate document ---
+    CDocument* pDoc = pFrame->GetActiveDocument();
+    ASSERT(pDoc);
+
+    // --- Validate view class ---
+    CRuntimeClass* pViewClass = pNewTemplate->GetViewClass();
+    ASSERT(pViewClass);
+
+    // --- Dump values to debug output so we can see what's null ---
+    TRACE("pFrame      = %p\n", pFrame);
+    TRACE("pDoc        = %p\n", pDoc);
+    TRACE("pViewClass  = %p\n", pViewClass);
+    TRACE("pNewTemplate= %p\n", pNewTemplate);
+
+    // Clear doc
+    pDoc->DeleteContents();
+    pDoc->SetModifiedFlag(FALSE);
 
     // Swap template list
     ((CMyDocManager*)m_pDocManager)->RemoveAllTemplates();
     AddDocTemplate(pNewTemplate);
     m_pActiveTemplate = pNewTemplate;
 
-    // Swap the view inside the existing frame
-    CCreateContext ctx  = {};
-    ctx.m_pNewViewClass   = pNewTemplate->GetViewClass();
+    // Build context
+    CCreateContext ctx    = {};
+    ctx.m_pNewViewClass   = pViewClass;
     ctx.m_pCurrentDoc     = pDoc;
     ctx.m_pNewDocTemplate = pNewTemplate;
 
     CView* pOldView = pFrame->GetActiveView();
+    ASSERT(pOldView);
+    TRACE("pOldView    = %p\n", pOldView);
 
-	auto coco=	pNewTemplate->GetViewClass();
-
-	auto xixi =coco->CreateObject();
     // Create new view
-    CView* pNewView = (CView*)pNewTemplate->GetViewClass()->CreateObject();
+    CView* pNewView = (CView*)pFrame->CreateView(&ctx, AFX_IDW_PANE_FIRST + 1);
+    if (!pNewView)
+    {
+        TRACE("CreateView returned null!\n");
+        return;
+    }
 
-    pNewView->Create(nullptr, nullptr, WS_CHILD | WS_VISIBLE,
-                     CRect(0,0,0,0), pFrame, AFX_IDW_PANE_FIRST, &ctx);
-
-    // Swap active view and clean up old one
     pFrame->SetActiveView(pNewView);
     pFrame->RecalcLayout();
     pOldView->DestroyWindow();
+    pNewView->SetDlgCtrlID(AFX_IDW_PANE_FIRST);
+    pFrame->RecalcLayout();
 }
+
 // CCeasaFormsApp message handlers
 
 // CAboutDlg dialog used for App About
