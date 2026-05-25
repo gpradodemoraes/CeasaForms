@@ -21,10 +21,6 @@
 IMPLEMENT_DYNCREATE(CCeasaFormsView, CFormView)
 
 BEGIN_MESSAGE_MAP(CCeasaFormsView, CFormView)
-// Standard printing commands
-ON_COMMAND(ID_FILE_PRINT, &CFormView::OnFilePrint)
-ON_COMMAND(ID_FILE_PRINT_DIRECT, &CFormView::OnFilePrint)
-ON_COMMAND(ID_FILE_PRINT_PREVIEW, &CFormView::OnFilePrintPreview)
 END_MESSAGE_MAP()
 
 // CCeasaFormsView construction/destruction
@@ -48,25 +44,6 @@ void CCeasaFormsView::OnInitialUpdate() {
 	CFormView::OnInitialUpdate();
 	GetParentFrame()->RecalcLayout();
 	ResizeParentToFit();
-}
-
-// CCeasaFormsView printing
-
-BOOL CCeasaFormsView::OnPreparePrinting(CPrintInfo *pInfo) {
-	// default preparation
-	return DoPreparePrinting(pInfo);
-}
-
-void CCeasaFormsView::OnBeginPrinting(CDC * /*pDC*/, CPrintInfo * /*pInfo*/) {
-	// TODO: add extra initialization before printing
-}
-
-void CCeasaFormsView::OnEndPrinting(CDC * /*pDC*/, CPrintInfo * /*pInfo*/) {
-	// TODO: add cleanup after printing
-}
-
-void CCeasaFormsView::OnPrint(CDC *pDC, CPrintInfo * /*pInfo*/) {
-	// TODO: add customized printing code here
 }
 
 // CCeasaFormsView diagnostics
